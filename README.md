@@ -42,6 +42,7 @@ import Revenew
 import RevenewRevenueCat // only with the RevenewRevenueCat product
 
 RevenewSDK.Builder()
+    .setRevenewKit(key: "your_revenewkit_key")
     .setRudderstack(RudderstackConfiguration(key: "your_rudderstack_key", dataplaneURL: "https://your-dataplane.com"))
     .setAppsFlyer(AppsFlyerConfiguration(key: "your_appsflyer_key", appId: "your_app_id", isDebug: false))
     .setAdmob(AdmobConfiguration(isEnabled: true))
@@ -50,7 +51,7 @@ RevenewSDK.Builder()
     .build()
 ```
 
-Set every key your Revenew account manager gave you, and leave out the services you don't use. Each ad network you serve still needs its own setup in `Info.plist`, as its documentation describes: `GADApplicationIdentifier` for AdMob, and the `SKAdNetworkItems` of every network.
+The RevenewKit key turns on Revenew's remote configuration, which runs the offers engine; without it, and without the `RevenewFirebaseRemoteConfig` product, the engine has no configuration. Set every key your Revenew account manager gave you, and leave out the services you don't use. Each ad network you serve still needs its own setup in `Info.plist`, as its documentation describes: `GADApplicationIdentifier` for AdMob, and the `SKAdNetworkItems` of every network.
 
 If your app uses the UIScene lifecycle, forward the scene events from your scene delegate, so deep links and push opens reach the SDK:
 
@@ -162,7 +163,7 @@ RevenewSDK.loadRepeatingOffers(for: "feed", contentItemCount: items.count, viewC
 
 ### Remote configuration
 
-Read your own keys from the same configuration:
+Read your own keys from the same configuration. It answers from Revenew's remote configuration when the RevenewKit key is set, or from Firebase with the `RevenewFirebaseRemoteConfig` product:
 
 ```swift
 let showSale = RevenewSDK.remoteConfig.bool(forKey: "show_sale").value
